@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مرشد الطاقة للمنشآت الصغيرة</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f4f7f4; margin:0; }
+  .box { max-width:620px; margin:36px auto; background:#fff; padding:26px;
+         border-radius:14px; box-shadow:0 4px 18px rgba(0,0,0,.08); }
+  h1 { color:#007a3d; margin-bottom:2px; }
+  .sub { color:#666; margin-top:0; }
+  label { display:block; margin-top:14px; }
+  input { width:100%; padding:10px; margin-top:6px; font-size:15px;
+          border:1px solid #ccc; border-radius:8px; box-sizing:border-box; }
+  button { background:#007a3d; color:#fff; border:0; padding:12px 24px;
+           border-radius:8px; font-size:16px; cursor:pointer; margin-top:18px; }
+  #result { font-size:18px; line-height:1.9; margin-top:16px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>مرشد الطاقة 💡</h1>
+  <p class="sub">احسب كم تقدر منشأتك توفر من فاتورة الطاقة</p>
+
+  <label>فاتورة الكهرباء الشهرية (ريال)</label>
+  <input id="bill" type="number" value="8000">
+
+  <label><input type="checkbox" id="lights" checked style="width:auto">
+    إضاءة LED وحساسات حركة (توفير 12٪، تكلفة 6000 ريال)</label>
+  <label><input type="checkbox" id="ac" checked style="width:auto">
+    صيانة وضبط التكييف (توفير 18٪، تكلفة 9000 ريال)</label>
+  <label><input type="checkbox" id="solar" style="width:auto">
+    ألواح شمسية على السطح (توفير 35٪، تكلفة 90000 ريال)</label>
+
+  <button onclick="calculate()">احسب التوفير</button>
+  <p id="result"></p>
+</div>
+
+<script>
+function calculate() {
+  let bill = parseFloat(document.getElementById('bill').value) || 0;
+  let savingRate = 0;
+  let cost = 0;
+
+  if (document.getElementById('lights').checked) { savingRate += 0.12; cost += 6000; }
+  if (document.getElementById('ac').checked)     { savingRate += 0.18; cost += 9000; }
+  if (document.getElementById('solar').checked)  { savingRate += 0.35; cost += 90000; }
+
+  let yearlySaving = bill * 12 * savingRate;
+  let payback = yearlySaving > 0 ? (cost / yearlySaving).toFixed(1) : '-';
+
+  document.getElementById('result').innerHTML =
+    'التوفير السنوي المتوقع: <b>' + Math.round(yearlySaving).toLocaleString() + ' ريال</b><br>' +
+    'تكلفة التنفيذ: ' + cost.toLocaleString() + ' ريال<br>' +
+    'ترجع التكلفة خلال: <b>' + payback + ' سنة</b>';
+}
+</script>
+</body>
+</html>
