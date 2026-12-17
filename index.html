@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرشد الطاقة | بطولة الاستشارات ٢٠٢٦</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">مرشد الطاقة</div>
+  <p class="tagline">بطولة الاستشارات ٢٠٢٦ — أرامكو</p>
+  <nav>
+    <button class="nav active" onclick="showScreen('calc', this)">حاسبة التوفير</button>
+    <button class="nav" onclick="showScreen('idea', this)">فكرتنا</button>
+    <button class="nav" onclick="showScreen('why', this)">ليش تنجح؟</button>
+  </nav>
+</aside>
+
+<main>
+  <section id="calc" class="screen active">
+    <h1>حاسبة التوفير</h1>
+    <p class="sub">احسب كم تقدر منشأتك توفر من فاتورة الطاقة</p>
+    <div class="card">
+      <label>فاتورة الكهرباء الشهرية (ريال)</label>
+      <input id="bill" type="number" value="8000">
+      <label><input type="checkbox" id="lights" checked style="width:auto">
+        إضاءة LED وحساسات حركة (توفير ١٢٪، تكلفة ٦٠٠٠ ريال)</label>
+      <label><input type="checkbox" id="ac" checked style="width:auto">
+        صيانة وضبط التكييف (توفير ١٨٪، تكلفة ٩٠٠٠ ريال)</label>
+      <label><input type="checkbox" id="solar" style="width:auto">
+        ألواح شمسية على السطح (توفير ٣٥٪، تكلفة ٩٠٠٠٠ ريال)</label>
+      <button class="main" onclick="calculate()">احسب التوفير</button>
+      <div class="result" id="result"></div>
+    </div>
+  </section>
+
+  <section id="idea" class="screen">
+    <h1>فكرتنا</h1>
+    <div class="card">
+      <p style="line-height:2">
+        المنشآت الصغيرة والمتوسطة تدفع فواتير طاقة عالية، لكن ما عندها فريق
+        يدرس استهلاكها ولا تعرف من وين تبدأ التوفير. مرشد الطاقة خدمة
+        استشارية رقمية: تدخل المنشأة فواتيرها ونوع نشاطها، فيقارن النظام
+        استهلاكها بمنشآت مشابهة، ويحدد أكبر مصادر الهدر، ويقترح خطوات مرتبة
+        حسب العائد مع تكلفة كل خطوة وكم توفر سنوياً ومتى ترجع التكلفة.
+      </p>
+    </div>
+  </section>
+
+  <section id="why" class="screen">
+    <h1>ليش تنجح؟</h1>
+    <div class="card">
+      <ul style="line-height:2.1">
+        <li>للمنشأة: توفير واضح بالأرقام قبل ما تدفع مبلغ كبير.</li>
+        <li>لأرامكو: علاقة جديدة مع قطاع المنشآت الصغيرة وبيانات حقيقية عن استهلاك الطاقة.</li>
+        <li>للمملكة: كفاءة طاقة أعلى وانبعاثات أقل، وهو هدف من أهداف رؤية ٢٠٣٠.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>مرشد الطاقة — بطولة الاستشارات ٢٠٢٦</footer>
+</main>
+
+<script src="js/nav.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
